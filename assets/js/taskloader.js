@@ -1,109 +1,82 @@
-//Fájl feldolgozása után a helyes eredményeket itt tárolom
-let results = new Map();
+/* Gyakorló feladatok betöltése és ellenőrzése.
+   A feladatok a data-tasks attribútumban megadott szövegfájlból jönnek, feladatonként négy sorral:
+   cim$..., leiras$..., bemeno$..., valasz$... (a válaszban a sortörést a "\n" karakterpár jelöli). */
+(function () {
+    "use strict";
+    var root = document.getElementById("tasks");
+    if (!root) return;
 
-function getPageName(){
-    //A linux, bash és awk feladatokat is ez a szkript dolgozza fel, így ezzel kérem be éppen melyikről van szó
-    let path = window.location.pathname;
-    return path.split("/").pop().split('.').shift();
-}
-function checkAnswer(number){
-    //Az adott id alapján bekéri a felhasználó válaszát és összeveti az előre megadott helyes válasszal
-    let answer = document.getElementById("textarea"+number);
-    let rows = results[number].split("\\n");
-    let process = rows.join("\n");
-    let result;
-    let result_img;
-    if(answer.value.trim() === process.trim()){
-        result = "Szép munka!";
-        result_img = "../../assets/img/good.png"
-    }else{
-        result = "Ajjaj valami hiba van!";
-        result_img = "../../assets/img/wrong.png"
+    function field(line) { return (line || "").replace(/\r$/, "").split("$").slice(1).join("$"); }
+
+    function createTask(title, description, files, answer) {
+        var number = title.split(".").shift();
+        var task = document.createElement("article");
+        task.className = "task";
+
+        var h = document.createElement("h2");
+        h.textContent = title;
+        task.appendChild(h);
+
+        var desc = document.createElement("div");
+        desc.innerHTML = description;
+        task.appendChild(desc);
+
+        var file = document.createElement("p");
+        file.className = "task-files";
+        file.innerHTML = files;
+        task.appendChild(file);
+
+        var label = document.createElement("label");
+        label.htmlFor = "textarea" + number;
+        label.textContent = "Írd/másold be a megfelelő eredményt az alábbi mezőbe:";
+        task.appendChild(label);
+
+        var textarea = document.createElement("textarea");
+        textarea.id = "textarea" + number;
+        textarea.rows = 4;
+        textarea.spellcheck = false;
+        task.appendChild(textarea);
+
+        var row = document.createElement("div");
+        row.className = "task-check";
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn";
+        button.textContent = "Ellenőrzés";
+        var result = document.createElement("span");
+        result.className = "task-result";
+        result.setAttribute("role", "status");
+        row.appendChild(button);
+        row.appendChild(result);
+        task.appendChild(row);
+
+        /* A beírt válasz végi whitespace nem számít, minden más karakter igen */
+        var expected = answer.split("\\n").join("\n").trim();
+        button.addEventListener("click", function () {
+            var ok = textarea.value.replace(/\r/g, "").trim() === expected;
+            result.dataset.state = ok ? "ok" : "bad";
+            result.textContent = ok ? "Szép munka!" : "Ajjaj, valami hiba van!";
+        });
+        textarea.addEventListener("input", function () { result.textContent = ""; });
+
+        root.appendChild(task);
     }
-    document.getElementById("res-text").innerHTML = result;
-    document.getElementById("res-img").src = result_img;
-    document.getElementById("alert").style.display = "block";
-}
-function createTask(task_type, task_title, task_description, task_file){
-    //Az az element, amely szülője a feladatoknak
-    let root = document.getElementById(task_type+"-tasks");
-    //A feladat sorszámával megegyezően kapják az elementek az id-t
-    let number = task_title.split('.').shift();
-    //feladat címe
-    let title = document.createElement("h4");
-    title.innerHTML = task_title;
-    title.classList.add("display-4", "font-weight-bold");
-    title.style.color = "black";
-    root.appendChild(title);
 
-    //feladat leírása
-    let task = document.createElement("p");
-    task.classList.add("task");
-    task.innerHTML = task_description;
-    root.appendChild(task);
-
-    //input file letöltése
-    let input_task = document.createElement("p");
-    input_task.classList.add("input-file");
-    input_task.innerHTML = task_file;
-    root.appendChild(input_task);
-
-    //eredmény beírására szánt textarea
-    let input_field = document.createElement("p");
-    input_field.classList.add("result-input-field");
-    root.appendChild(input_field);
-
-    let input_label = document.createElement("label");
-    input_label.for="exampleFormControlTextarea1";
-    input_label.classList.add("form-label");
-    input_label.innerHTML = "Írd/másold be a megfelelő eredményt az alábbi mezőbe:"
-    input_field.appendChild(input_label);
-
-    let textarea = document.createElement("textarea");
-    textarea.classList.add("form-control");
-    textarea.id = "textarea"+number; //azonosításra
-    textarea.rows = "4";
-    input_field.appendChild(textarea);
-
-    let button = document.createElement("button");
-    button.classList.add("btn","btn-dark","check-button");
-    button.onclick = function(){
-        //adott feladathoz tartozó eredmény ellenőrzés
-        checkAnswer(number);
-    }
-    button.innerHTML = "Ellenőrzés";
-    input_field.appendChild(button);
-
-    let alertButton = document.getElementById("alert-button");
-    alertButton.onclick = function(){
-        document.getElementById("alert").style.display = "none";
-    }
-}
-
-
-window.onload = function () {
-    //Fájlból beolvasva elkészíti a feladatokat
-    let type = getPageName();
-    let rawFile = new XMLHttpRequest();
-    rawFile.open("GET", "../../teaching/os/"+type+"-tasks.txt", false);
-    rawFile.onreadystatechange = function (){
-        if(rawFile.readyState === 4){
-            if(rawFile.status === 200 || rawFile.status === 0){
-                allText = rawFile.responseText;
-                let datas = allText.split('\n');
-                for(let i=0;i<datas.length;i=i+4){
-                    let title = datas[i].split('$').pop();
-                    let description = datas[i+1].split('$').pop();
-                    let file = datas[i+2].split('$').pop();
-                    results[title.split('.').shift()] = datas[i+3].split("$").pop();
-                    createTask(type,title,description,file);
-                }
+    fetch(root.dataset.tasks)
+        .then(function (res) {
+            if (!res.ok) throw new Error(res.status);
+            return res.text();
+        })
+        .then(function (text) {
+            var lines = text.split("\n");
+            for (var i = 0; i + 3 < lines.length; i += 4) {
+                if (!lines[i].trim()) continue;
+                createTask(field(lines[i]), field(lines[i + 1]), field(lines[i + 2]), field(lines[i + 3]));
             }
-        }
-    }
-    rawFile.send(null);
-}
-
-
-
-
+        })
+        .catch(function () {
+            var p = document.createElement("p");
+            p.textContent = "A feladatokat nem sikerült betölteni. Helyi megnyitásnál a böngésző letiltja a fájl beolvasását, webszerverről megnyitva működik.";
+            root.appendChild(p);
+        });
+})();

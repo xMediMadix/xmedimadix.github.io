@@ -1,118 +1,259 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="en" data-lang="en" data-mode="dark">
 <head>
-    <title>Madarász Máté</title>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Madarász Máté oktatói weboldala">
-    <meta name="keywords" content="Madarász Máté, MediMadi, Szkriptnyelvek, Operációs rendszerek">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
-          integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-            integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-            crossorigin="anonymous"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
-            integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
-            crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="./assets/css/main.css">
+    <title>Máté Madarász</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Máté Madarász, astrophysics PhD student and junior research fellow at Konkoly Observatory. Machine learning for young stellar objects.">
+    <meta name="keywords" content="Máté Madarász, Madarász Máté, astrophysics, machine learning, young stellar objects, Gaia, ZTF, Konkoly Observatory">
     <link rel="shortcut icon" type="image/png" href="assets/img/icon.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script>
+        /* Apply saved choices before first paint */
+        (function () {
+            try {
+                var d = document.documentElement, s = JSON.parse(localStorage.getItem("mm-site") || "{}");
+                ["lang", "mode"].forEach(function (k) { if (s[k]) d.dataset[k] = s[k]; });
+                d.lang = d.dataset.lang;
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body data-spy="scroll" data-target="#pb-navbar" data-offset="200">
-<!-- Navigation start -->
-<nav class="navbar navbar-expand-lg navbar-dark pb_navbar pb_scrolled-light fixed-top" id="pb-navbar">
-    <div class="container">
-        <a class="navbar-brand" href="#">Madarász Máté</a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#probootstrap-navbar"
-                aria-controls="probootstrap-navbar" aria-expanded="false" aria-label="Toggle navigation">
-            <span><i class="navbar-toggler-icon"></i></span>
-        </button>
-        <div class="collapse navbar-collapse" id="probootstrap-navbar">
-            <ul class="navbar-nav ml-auto">
-                <li class="nav-item"><a class="nav-link" href="#home">Kezdőlap</a></li>
-                <li class="nav-item"><a class="nav-link" href="#about">Rólam</a></li>
-                <li class="nav-item"><a class="nav-link" href="#teaching">Oktatás</a></li>
+<body data-page="home">
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="nav">
+    <div class="wrap nav-in">
+        <a class="brand" href="#top"><span lang="en">Máté Madarász</span><span lang="hu">Madarász Máté</span></a>
+        <nav class="nav-links" aria-label="Sections">
+            <a href="#about"><span lang="en">About</span><span lang="hu">Rólam</span></a>
+            <a href="#research"><span lang="en">Research</span><span lang="hu">Kutatás</span></a>
+            <a href="#more"><span lang="en">Other work</span><span lang="hu">Egyéb</span></a>
+            <a href="#contact"><span lang="en">Contact</span><span lang="hu">Kapcsolat</span></a>
+        </nav>
+        <div class="lang" role="group" aria-label="Language">
+            <button type="button" data-set="lang:en">EN</button>
+            <button type="button" data-set="lang:hu">HU</button>
+        </div>
+        <button type="button" class="mode" id="mode" aria-label="Switch between dark and light mode" title="Dark / light"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
+    </div>
+</header>
+
+<main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div class="hero-text">
+                <h1><span lang="en">Máté Madarász</span><span lang="hu">Madarász Máté</span></h1>
+                <p class="role" lang="en">I develop machine learning methods to study young stars. PhD student in astrophysics at the University of Szeged and junior research fellow at Konkoly Observatory.</p>
+                <p class="role" lang="hu">Gépi tanulási módszerek fejlesztése a fiatal csillagok kutatásához. A Szegedi Tudományegyetem asztrofizikus doktorandusza és a Konkoly Thege Miklós Csillagászati Intézet tudományos segédmunkatársa.</p>
+                <ul class="social" aria-label="Profiles">
+                    <li><a href="https://github.com/xMediMadix" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a></li>
+                    <li><a href="https://orcid.org/0009-0005-4037-5506" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><i class="fa-brands fa-orcid"></i></a></li>
+                    <li><a href="https://scholar.google.com/citations?user=jVUo2WsAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="fa-brands fa-google-scholar"></i></a></li>
+                    <li><a href="https://linkedin.com/in/máté-madarász-94b842227" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                    <li><a href="https://www.youtube.com/channel/UC6TbKbGutthArFoCVpnfuZw" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a></li>
+                    <li><a href="mailto:mate.madarasz.01@gmail.com" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a></li>
+                </ul>
+            </div>
+
+            <figure class="lc">
+                <div class="lc-plot"><canvas id="lc" role="img" aria-label="Simulated light curve of a young star with rotational modulation"></canvas></div>
+                <figcaption>
+                    <button type="button" class="btn" id="fold" aria-pressed="false">
+                        <span class="fold-off"><span lang="en">Fold at P = 4.13 days</span><span lang="hu">Fázisba hajtás (P = 4,13 nap)</span></span>
+                        <span class="fold-on"><span lang="en">Back to the time series</span><span lang="hu">Vissza az idősorra</span></span>
+                    </button>
+                    <p lang="en">A ground-based light curve of a young star that looks like pure noise. Fold the points at the right period and a pattern appears. Finding such patterns automatically in large sky surveys is one part of my work.</p>
+                    <p lang="hu">Egy fiatal csillag földi távcsővel mért fénygörbéje, amely elsőre tiszta zajnak tűnik. A megfelelő periódussal fázisba hajtva előbukkan a mintázat. Az ilyen és ehhez hasonló mintázatok automatikus felismerése nagy égboltfelmérésekben a munkáim egy része.</p>
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="sec" id="about">
+        <div class="wrap">
+            <h2><span lang="en">About</span><span lang="hu">Rólam</span></h2>
+            <div class="about-grid">
+                <div class="portrait"><img src="assets/img/portrait.webp" width="700" height="657" alt="Máté Madarász"></div>
+                <div class="about-edu">
+                    <h3><span lang="en">Education</span><span lang="hu">Tanulmányok</span></h3>
+                    <ol class="tl">
+                        <li>
+                            <span class="tl-when">2025 – <span lang="en">ongoing</span><span lang="hu">folyamatban</span></span>
+                            <span class="tl-what"><span lang="en">PhD, Astrophysics</span><span lang="hu">PhD, asztrofizika</span></span>
+                            <span class="tl-where"><span lang="en">University of Szeged</span><span lang="hu">Szegedi Tudományegyetem</span></span>
+                        </li>
+                        <li>
+                            <span class="tl-when">2022 – 2025</span>
+                            <span class="tl-what"><span lang="en">MSc, Artificial Intelligence</span><span lang="hu">MSc, mesterséges intelligencia</span></span>
+                            <span class="tl-where">Johannes Kepler Universität Linz</span>
+                        </li>
+                        <li>
+                            <span class="tl-when">2019 – 2022</span>
+                            <span class="tl-what"><span lang="en">BSc, Computer Science</span><span lang="hu">BSc, programtervező informatikus</span></span>
+                            <span class="tl-where"><span lang="en">University of Szeged</span><span lang="hu">Szegedi Tudományegyetem</span></span>
+                        </li>
+                    </ol>
+                </div>
+                <div class="prose">
+                    <p lang="en">I started in computer science, continued with a master's degree in artificial intelligence, and I am now doing a PhD in astrophysics at the University of Szeged. I work as a junior research fellow at Konkoly Observatory in Budapest.</p>
+                    <p lang="hu">Informatikusként kezdtem, majd mesterséges intelligencia mesterszakon folytattam, most pedig asztrofizika doktori hallgató vagyok. Budapesten, a Konkoly Thege Miklós Csillagászati Intézetben dolgozom tudományos segédmunkatársként.</p>
+
+                    <p lang="en">My research brings these together: I develop and apply machine learning methods to study young stellar objects, stars that are still forming, often still surrounded by the discs of gas and dust in which planets are born. Studying them helps us understand how stars and planetary systems such as our Solar System form.</p>
+                    <p lang="hu">Ezek a területek a kutatásomban találkoznak. Gépi tanulási módszereket fejlesztek és alkalmazok fiatal csillagok vizsgálatára. Ezek a csillagok még kialakulóban vannak, és sokukat gáz- és porkorong veszi körül, amelyben bolygók születnek. A tanulmányozásuk segít megérteni, hogyan keletkeznek a csillagok és a Naprendszerhez hasonló bolygórendszerek.</p>
+
+                    <p lang="en">Modern telescopes and sky surveys collect far more data on these objects than anyone could look through by hand. I develop methods that help to find them, organise them and interpret their behaviour.</p>
+                    <p lang="hu">A modern távcsövek és égboltfelmérések annyi adatot gyűjtenek ezekről az égitestekről, hogy azt kézzel senki sem tudná átnézni. Olyan módszereken dolgozom, amelyek segítenek megtalálni és rendszerezni őket, valamint értelmezni a viselkedésüket.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research -->
+    <section class="sec" id="research">
+        <div class="wrap">
+            <h2><span lang="en">Research projects</span><span lang="hu">Kutatási projektek</span></h2>
+            <p class="sec-intro" lang="en">My full publication list is on <a href="https://orcid.org/0009-0005-4037-5506" target="_blank" rel="noopener">ORCID</a> and <a href="https://scholar.google.com/citations?user=jVUo2WsAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+            <p class="sec-intro" lang="hu">A teljes publikációs listám megtalálható az <a href="https://orcid.org/0009-0005-4037-5506" target="_blank" rel="noopener">ORCID</a> és a <a href="https://scholar.google.com/citations?user=jVUo2WsAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a> oldalamon.</p>
+
+            <div class="works">
+
+                <article class="work">
+                    <div class="work-fig"><svg data-fig="embedding" viewBox="0 0 320 200" aria-hidden="true"></svg></div>
+                    <div class="work-body">
+                        <h3><span lang="en">Making a map of how stars vary, automatically</span><span lang="hu">Térkép a csillagok változásairól</span></h3>
+                        <p class="work-paper">Data-driven characterisation of variable source light curves with multimodal representation learning</p>
+                        <p class="work-authors"><b>M. Madarász</b>, G. Marton, M. Audard <span class="work-ref">A&amp;A 715, A291 (2026)</span></p>
+                        <p lang="en">Many stars change in brightness, and the way they change tells us what kind of object they are. Sky surveys now follow millions of them, far too many to inspect by eye, and the existing lists of labelled examples are incomplete and sometimes wrong. We built a method that learns to describe these brightness changes on its own, without being told what any star is. Stars that behave alike end up next to each other on a kind of map, where the known types form groups by themselves and mislabelled objects stand out.</p>
+                        <p lang="hu">Sok csillag fényessége változik, és a változás jellege elárulja, milyen égitestről van szó. Az égboltfelmérések ma már csillagok millióit követik nyomon, ennyit szemmel lehetetlen átnézni. A címkézett példákat tartalmazó katalógusok ráadásul hiányosak, és néha tévednek is. Olyan módszert fejlesztettünk, amely magától tanulja meg leírni a fényváltozásokat. Ehhez nem kell megmondanunk neki, melyik csillag milyen típusú. A hasonlóan viselkedő csillagok egyfajta térképen egymás mellé kerülnek. Ezen a térképen az ismert típusok maguktól csoportokba rendeződnek, a hibásan címkézett csillagok pedig kilógnak a sorból.</p>
+                        <ul class="links">
+                            <li><a href="https://doi.org/10.1051/0004-6361/202661648" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i><span lang="en">Paper</span><span lang="hu">Tudományos publikáció</span></a></li>
+                            <li><a href="https://github.com/xMediMadix/multimodal-varstar" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span lang="en">Code</span><span lang="hu">Kód</span></a></li>
+                        </ul>
+                        <div class="outreach">
+                            <span class="outreach-label"><i class="fa-solid fa-circle-play"></i><span lang="en">Watch a short video about it <small>(in Hungarian)</small></span><span lang="hu">Rövid videó a kutatásról</span></span>
+                            <a href="https://www.youtube.com/shorts/KJoOvDgJC8Y" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                            <a href="https://www.tiktok.com/@kiss.laszlo.csillagasz/video/7702398395838762262" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                            <a href="https://www.instagram.com/reel/DfHUfOMsWuh/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/reel/28710807425196825" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="work">
+                    <div class="work-fig"><svg data-fig="qm" viewBox="0 0 320 200" aria-hidden="true"></svg></div>
+                    <div class="work-body">
+                        <h3><span lang="en">A catalogue of 218,341 variable young star candidates from Gaia</span><span lang="hu">218 341 fiatal változócsillag-jelölt a Gaia új katalógusában</span></h3>
+                        <p class="work-paper">Gaia Data Release 4. Characterising the variability of young stellar objects</p>
+                        <p class="work-authors">M. Audard, <b>M. Madarász</b>, J. Roquette et al. <span class="work-ref"><span lang="en">A&amp;A, DOI pending</span><span lang="hu">A&amp;A, megjelenés alatt</span></span></p>
+                        <p lang="en">The Gaia space telescope of the European Space Agency spent more than a decade mapping the sky. Its fourth data release is built on five and a half years of observations of 2.8 billion stars and other objects. As part of it we published a catalogue of 218,341 variable young star candidates, nearly three times as many as in the previous release. Young stars change in brightness for several reasons: material from the surrounding disc falls onto the star and makes it flare up, dust in the disc drifts in front of the star and dims it, and spots on its surface rotate in and out of view. For each star the catalogue gives parameters that help to tell these apart, such as how periodic the changes are, whether brightenings or dimmings dominate, and how the colour changes with the brightness.</p>
+                        <p lang="hu">Az Európai Űrügynökség Gaia űrtávcsöve több mint egy évtizeden át térképezte fel az égboltot. A negyedik adatközlés öt és fél év megfigyeléseire épül, és 2,8 milliárd csillag és más égitest adatait tartalmazza. Ennek részeként tettük közzé a fiatal változócsillag-jelöltek katalógusát. A katalógusban 218 341 égitest szerepel, közel háromszor annyi, mint az előző adatközlésben. A fiatal csillagok fényessége több okból is változhat. A környező korongból anyag hullik a csillagra, ami hirtelen felfényesedést okoz. A korong pora időnként eltakarja a csillagot, amely ilyenkor elhalványul. A felszíni foltok pedig a csillag forgása miatt hol felénk fordulnak, hol eltűnnek a szemünk elől. A katalógusban szereplő minden csillaghoz olyan paramétereket társítottunk, amelyek segítenek elkülöníteni ezeket a folyamatokat. Ilyen például a változás periodikussága, a felfényesedések és elhalványodások aránya, valamint a szín és a fényesség együttes változása.</p>
+                        <ul class="links">
+                            <li><a href="https://doi.org/10.1051/0004-6361/202663227" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i><span lang="en">Paper</span><span lang="hu">Tudományos publikáció</span></a></li>
+                            <li><a href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener"><i class="fa-solid fa-database"></i><span lang="en">Gaia archive</span><span lang="hu">Gaia-archívum</span></a></li>
+                        </ul>
+                        <div class="outreach">
+                            <span class="outreach-label"><i class="fa-solid fa-newspaper"></i><span lang="en">Read about it in the press <small>(in Hungarian)</small></span><span lang="hu">Sajtómegjelenések</span></span>
+                            <a class="outreach-text" href="https://konkoly.hu/cikkek/sajtokozlemeny/ketmilliard-csillag-a-gaia-uj-terkepen-a-tejutrendszerben-es-azon-tul" target="_blank" rel="noopener"><span lang="en">Konkoly press release</span><span lang="hu">Konkoly-sajtóközlemény</span></a>
+                            <a class="outreach-text" href="https://raketa.hu/fekete-lyukak-gaia-urtavcso-adatkozles-tejutrendszer" target="_blank" rel="noopener">Raketa.hu</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="work">
+                    <div class="work-fig"><svg data-fig="sky" viewBox="0 0 320 200" aria-hidden="true"></svg></div>
+                    <div class="work-body">
+                        <h3><span lang="en">A census of young stars across the whole sky</span><span lang="hu">Fiatal csillagok katalógusa a teljes égboltról</span></h3>
+                        <p class="work-paper">The NEMESIS general young stellar object catalogue. I. Supervised classification with deep learning methods</p>
+                        <p class="work-authors">G. Marton, <b>M. Madarász</b>, J. Roquette et al. <span class="work-ref">A&amp;A 715, A208 (2026)</span></p>
+                        <p lang="en">To understand how stars form, we first need to know where the young ones are. Lists of young stars exist, but they were put together by different teams with different methods, and many contain older stars or distant galaxies that only look similar. We built and trained neural networks to tell young stars from these lookalikes using archival observations from many telescopes, and used them to check the published lists. The result is a single catalogue of 274,408 reliable young stars covering the whole sky.</p>
+                        <p lang="hu">A csillagkeletkezés megértéséhez először azt kell tudnunk, hol vannak a fiatal csillagok. Több katalógus is készült róluk, de ezeket különböző kutatócsoportok eltérő módszerekkel állították össze. Sok bennük az idősebb csillag vagy távoli galaxis, amely csak hasonlít a fiatal csillagokra. Neurális hálókat építettünk és tanítottunk be arra, hogy ezeket megkülönböztessék a valódi fiatal csillagoktól. A hálók ehhez számos távcső archív megfigyeléseit használják. Ezután átvizsgáltuk velük a korábban közölt katalógusokat. Az eredmény egy egységes katalógus, amely a teljes égboltról 274 408 megbízható fiatal csillagot tartalmaz.</p>
+                        <ul class="links">
+                            <li><a href="https://doi.org/10.1051/0004-6361/202660312" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i><span lang="en">Paper</span><span lang="hu">Tudományos publikáció</span></a></li>
+                            <li><a href="https://github.com/martongabor/DLYSO" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span lang="en">DLYSO tool (by G. Marton)</span><span lang="hu">DLYSO program (Marton Gábor)</span></a></li>
+                        </ul>
+                        <div class="outreach">
+                            <span class="outreach-label"><i class="fa-solid fa-circle-play"></i><span lang="en">Watch a short video about it <small>(in Hungarian)</small></span><span lang="hu">Rövid videó a kutatásról</span></span>
+                            <a href="https://www.youtube.com/shorts/f2XjhjyKkpY" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                            <a href="https://www.tiktok.com/@kiss.laszlo.csillagasz/video/7693129490829970710" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                            <a href="https://www.instagram.com/p/DeHASHTMK1N/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/reel/1867246098045548" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="work">
+                    <div class="work-fig"><svg data-fig="removal" viewBox="0 0 320 200" aria-hidden="true"></svg></div>
+                    <div class="work-body">
+                        <h3><span lang="en">Removing a star to see the cloud behind it</span><span lang="hu">A csillagok mögött rejtőző csillagkeletkezési régiók feltárása</span></h3>
+                        <p class="work-paper">A deep neural network approach to compact source removal</p>
+                        <p class="work-authors"><b>M. Madarász</b>, G. Marton, I. Gezer et al. <span class="work-ref">A&amp;A 696, A37 (2025)</span></p>
+                        <p lang="en">Stars form inside clouds of gas and dust. In the far-infrared images of the Herschel space telescope, a young star appears as a small bright dot on top of its glowing cloud. To measure the star you need to know how much of the light belongs to the cloud, and to study the cloud you want the star out of the way. We built and trained a neural network to remove the signal of the star and fill in what the cloud behind it would look like. This gives more accurate brightness measurements, especially where the cloud is patchy.</p>
+                        <p lang="hu">A csillagok gáz- és porfelhők belsejében születnek. A Herschel űrtávcső távoli infravörös felvételein egy fiatal csillag kis fényes foltként jelenik meg a világító felhő előtt. A csillag fényességének méréséhez tudnunk kell, hogy a fény mekkora része származik a felhőből. A felhő vizsgálatát viszont éppen a csillag zavarja. Olyan neurális hálót építettünk és tanítottunk be, amely eltávolítja a csillag jelét a képről. A helyét azzal tölti ki, ahogyan a mögötte lévő felhő kinézhet. Így pontosabb fényességmérést kapunk, főleg ott, ahol a felhő szerkezete egyenetlen.</p>
+                        <ul class="links">
+                            <li><a href="https://doi.org/10.1051/0004-6361/202453262" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i><span lang="en">Paper</span><span lang="hu">Tudományos publikáció</span></a></li>
+                            <li><a href="https://github.com/xMediMadix/compact-source-removal" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span lang="en">Code</span><span lang="hu">Kód</span></a></li>
+                        </ul>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Other work -->
+    <section class="sec" id="more">
+        <div class="wrap">
+            <h2><span lang="en">Other work</span><span lang="hu">Egyéb</span></h2>
+            <div class="more-grid">
+                <article class="note">
+                    <h3><span lang="en">A game that never shipped</span><span lang="hu">Egy soha meg nem jelent játék</span></h3>
+                    <p lang="en">Before astronomy took over, I spent a long time building a game. It never left development, but the progress videos are still on YouTube.</p>
+                    <p lang="hu">Mielőtt a csillagászattal kezdtem foglalkozni, sokáig fejlesztettem egy saját játékot. Végül nem készült el, de a fejlesztésről készült videók ma is megtalálhatók a YouTube-on.</p>
+                    <ul class="links">
+                        <li><a href="https://youtube.com/playlist?list=PLWyKIhosnycA7k5-7SlN7S-Wj7njGqLLS" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i><span lang="en">Watch the progress videos</span><span lang="hu">Videók a fejlesztésről</span></a></li>
+                    </ul>
+                </article>
+                <article class="note">
+                    <h3><span lang="en">Teaching material</span><span lang="hu">Oktatási anyagok</span></h3>
+                    <p lang="en">In 2021 and 2022 I taught the Operating Systems and Script Languages practicals at the University of Szeged. The practice tasks, with answers checked in the browser, are still here. They are in Hungarian.</p>
+                    <p lang="hu">2021-ben és 2022-ben az Operációs rendszerek és a Szkriptnyelvek gyakorlatot tartottam a Szegedi Tudományegyetemen. A gyakorlófeladatok itt továbbra is elérhetők, a megoldások a böngészőben ellenőrizhetők.</p>
+                    <ul class="links">
+                        <li><a href="teaching/os.html"><i class="fa-solid fa-terminal"></i><span lang="en">Operating systems</span><span lang="hu">Operációs rendszerek</span></a></li>
+                        <li><a href="teaching/scriptlang.html"><i class="fa-solid fa-code"></i><span lang="en">Script languages</span><span lang="hu">Szkriptnyelvek</span></a></li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="sec contact" id="contact">
+        <div class="wrap">
+            <h2><span lang="en">Contact</span><span lang="hu">Kapcsolat</span></h2>
+            <p class="contact-mail"><a href="mailto:mate.madarasz.01@gmail.com">mate.madarasz.01@gmail.com</a></p>
+            <ul class="social" aria-label="Profiles">
+                <li><a href="https://github.com/xMediMadix" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a></li>
+                <li><a href="https://orcid.org/0009-0005-4037-5506" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><i class="fa-brands fa-orcid"></i></a></li>
+                <li><a href="https://scholar.google.com/citations?user=jVUo2WsAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="fa-brands fa-google-scholar"></i></a></li>
+                <li><a href="https://linkedin.com/in/máté-madarász-94b842227" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                <li><a href="https://www.youtube.com/channel/UC6TbKbGutthArFoCVpnfuZw" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a></li>
             </ul>
         </div>
-    </div>
-</nav>
-<!-- Navigation end -->
+    </section>
+</main>
 
-<!-- Home Section Start -->
-<section class="pb_cover_v1 cover-bg-black cover-bg-opacity-3"
-         style="background-image: url(assets/img/background.png)" id="home">
-    <div class="container">
-        <div class="row align-items-center justify-content-end">
-            <div class="col-md-5 order-md-1">
-                <h2 class="heading mb-3">Madarász Máté</h2>
-                <div class="sub-heading mb-1">Mesterséges Intelligencia MSc</div>
-                <div class="sub-heading mb-1">1. Évfolyam</div>
-            </div>
-        </div>
-    </div>
-</section>
-<!-- END section -->
-<section class="pb_section pb_section_v1" data-section="about" id="about">
-    <div class="container">
-        <h1 class="text-center font-weight-bold">Rólam</h1>
-        <div class="divider"></div>
-        <div class="row">
-            <div class="col-lg-7 text-justify">
-                <p>Madarász Máté vagyok, 21 éves, és jelenleg a Johannes Kepler Universität Linz Mesterséges Intelligencia MSc szakos
-                    hallgatója vagyok. Az alapképzést a Szegedi Tudományegyetemen végeztem el, Programtervező Informatikus BSc szakon.</p>
-                <p>2021 és 2022 között egy éven át kutatási tevékenységet végeztem a MTA-SZTE Mesterséges Intelligencia Kutatócsoportnál.</p>
-                <p>Az alapképzés során az oktatásban is részt vettem, az ehhez kapcsolódó gyakorló feladatok is megtalálhatóak ezen a weboldalon. Az általam oktatott kurzusok:</p>
-                <ul>
-                    <li>Operációs rendszerek gyakorlat.</li>
-                    <li>Szkriptnyelvek gyakorlat.</li>
-                </ul>
-
-                <p>Fő érdeklődési területeim a mesterséges intelligencia, robotika, űr, fizika, játékfejlesztés.</p>
-                Elérhetőségek: mate.madarasz.01@gmail.com
-                <div class="social-links text-center">
-                    <a href="https://github.com/xMediMadix" class="github" target="_blank"><i class="fa fa-github"></i></a>
-                    <a href="https://linkedin.com/in/máté-madarász-94b842227" class="linkedin" target="_blank"><i class="fa fa-linkedin"></i></a>
-                    <a href="https://www.instagram.com/medimadi_11/" class="instagram"
-                       target="_blank"><i class="fa fa-instagram"></i></a>
-                    <a href="https://www.youtube.com/channel/UC6TbKbGutthArFoCVpnfuZw" class="youtube"
-                       target="_blank"><i class="fa fa-youtube"></i></a>
-                </div>
-
-            </div>
-            <div class="col-lg-5">
-                <div class="images">
-                    <img class="img" src="assets/img/me.jpg" alt="free Template by ProBootstrap.com">
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<h1 class="text-center font-weight-bold">Oktatás</h1>
-<div class="divider"></div>
-<section class="pb_cover_v2  cover-bg-black cover-bg-opacity-3"
-         style="background-image: url(assets/img/teaching.png)" id="teaching">
-    <div class="container">
-        <div class="row align-items-center justify-content-center">
-            <div class="icon">
-                <a class="link-img" href="teaching/os.html"><img src="assets/img/osicon.png"/></a>
-                <a class="link-text" href="teaching/os.html"><h2>Operációs rendszerek</h2></a>
-            </div>
-            <div class="icon">
-                <a class="link-img" href="teaching/scriptlang.html"><img src="assets/img/szkripszicon.png"/></a>
-                <a class="link-text" href="teaching/scriptlang.html"><h2>Szkriptnyelvek</h2></a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<footer>
-    <div id="footer">
-        Copyright © 2022 Madarász Máté
-    </div>
+<footer class="foot">
+    <div class="wrap">© 2026 <span lang="en">Máté Madarász</span><span lang="hu">Madarász Máté</span></div>
 </footer>
 
+<script src="assets/js/site.js"></script>
 </body>
 </html>
-
